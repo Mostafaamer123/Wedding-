@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3eee4">
+  <title>MISSION: ABD ELHAMID | ملف سري للغاية</title>
+
+  <meta property="og:title" content="ملف سري للغاية: MISSION ABD ELHAMID 💍">
+  <meta property="og:description" content="تم رصد حدث استثنائي في حياة أحد أفراد الفريق. اضغط لفتح الملف السري ومعرفة تفاصيل المهمة.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Cinzel:wght@600;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#f3eee4',
+            paperLight: '#fffdf8',
+            paperDark: '#e6decb',
+            ink: '#24221b',
+            muted: '#6e685b',
+            gold: '#a6823e',
+            goldLight: '#c9a661',
+            line: '#d6cbb7',
+            olive: '#5b6b51',
+            crimson: '#8f3a32'
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+            mono: ['IBM Plex Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background-color: #f3eee4; color: #24221b; font-family: 'Cairo', sans-serif; overflow-x: hidden; }
+    .paper-texture {
+      position: fixed; inset: 0; pointer-events: none; opacity: 0.28;
+      background-image: radial-gradient(#b5a587 0.75px, transparent 0.75px), radial-gradient(#cbbda2 0.5px, #f3eee4 0.5px);
+      background-size: 16px 16px; background-position: 0 0, 8px 8px; z-index: 0;
+    }
+    .top-secret-stamp {
+      border: 2.5px solid #8f3a32; color: #8f3a32; transform: rotate(-4deg);
+      box-shadow: inset 0 0 0 1px rgba(143, 58, 50, 0.3); text-shadow: 0 0 1px rgba(143, 58, 50, 0.2);
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .seal-ring { animation: spinSlow 35s linear infinite; }
+    @keyframes slideUpFade { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal-item { animation: slideUpFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes scanLine { 0%, 100% { top: 0%; opacity: 0.2; } 50% { top: 96%; opacity: 0.9; } }
+    .scanner-bar { animation: scanLine 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .seal-ring, .scanner-bar, .reveal-item { animation: none; } }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-gold selection:text-white">
+  <div class="paper-texture"></div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-paperLight px-5 py-3 rounded-lg shadow-xl border border-gold/40 text-sm font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+    <span class="text-gold">✦</span>
+    <span id="toastMsg">تم النسخ بنجاح</span>
+  </div>
+
+  <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 text-xs text-muted">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-olive animate-pulse"></span>
+        <span class="font-bold tracking-wide">إدارة المهمات الخاصة • ملف رقم <span class="font-mono text-ink">12/11-2026</span></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="soundToggle" type="button" class="px-2.5 py-1 rounded border border-line bg-paperLight/70 hover:bg-paperLight text-ink transition flex items-center gap-1.5 text-[11px]" title="تفعيل أو كتم المؤثرات الصوتية">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">الصوت مفعل</span>
+        </button>
+        <span class="top-secret-stamp px-3 py-1 font-black text-xs tracking-widest rounded-sm select-none">سري للغاية</span>
+      </div>
+    </header>
+
+    <section class="text-center pt-10 pb-8 px-2">
+      <div class="font-mono text-gold text-xs sm:text-sm tracking-[0.25em] font-bold uppercase mb-3">CLASSIFIED WEDDING OPERATION</div>
+      <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-ink leading-tight">
+        MISSION<br><span class="text-gold">ABD ELHAMID</span>
+      </h1>
+      <p class="mt-4 text-muted text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
+        تم رصد حدث استثنائي ومصيري في حياة أحد أهم أفراد الفريق.<br>
+        يلزم التحقق من هوية المستلم لفك تشفير إحداثيات وتفاصيل المهمة.
+      </p>
+      <div class="relative w-28 h-28 mx-auto mt-7 flex items-center justify-center">
+        <div class="seal-ring absolute inset-0 rounded-full border border-dashed border-gold"></div>
+        <div class="absolute inset-2 rounded-full border border-gold/60"></div>
+        <div class="text-center">
+          <div class="text-gold text-2xl leading-none">✦</div>
+          <div class="font-mono text-[9px] tracking-widest text-gold font-bold mt-1.5">TOP SECRET</div>
+          <div class="font-mono text-[8px] text-muted mt-0.5">DEC 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gateSection" class="bg-paperLight/90 backdrop-blur-sm border border-line rounded-xl p-6 sm:p-8 shadow-[0_14px_35px_rgba(111,96,64,0.09)] relative overflow-hidden transition-all duration-500">
+      <div class="flex items-center justify-between border-b border-line pb-3.5 mb-6">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <strong class="text-sm sm:text-base text-ink">بوابة الوصول الآمن</strong>
+        </div>
+        <span class="font-mono text-[10px] font-bold text-olive border border-olive/40 bg-olive/5 px-2.5 py-1 rounded">ACCESS CONTROL</span>
+      </div>
+
+      <div id="scannerBox" class="relative bg-paper/70 border border-line/80 rounded-lg p-5 sm:p-6 text-center overflow-hidden">
+        <div id="scanLine" class="hidden scanner-bar absolute left-0 right-0 h-0.5 bg-gold shadow-[0_0_12px_#a6823e]"></div>
+        <p class="text-base sm:text-lg leading-loose text-ink">
+          <span id="guestGreeting" class="block text-olive font-bold text-sm sm:text-base mb-1 hidden"></span>
+          هل أنت من <b class="text-gold font-bold">الدائرة المقربة</b> للعريس <b class="underline decoration-gold/50 underline-offset-4">عبد الحميد</b>؟<br>
+          <span class="text-sm sm:text-base text-muted">لو وصلتلك الرسالة دي، فأنت من الناس اللي وجودهم أساسي ومش مجرد حضور.</span>
+        </p>
+        <button id="openBtn" type="button" class="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-ink hover:bg-gold text-paperLight font-bold text-sm sm:text-base px-8 py-4 rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer">
+          <span id="btnText">تأكيد الهوية وفتح الملف السري</span>
+          <span id="btnArrow" class="text-lg">←</span>
+        </button>
+        <div id="statusText" class="mt-4 font-mono text-xs text-olive flex items-center justify-center gap-2">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-olive"></span>
+          <span>في انتظار تصريح الدخول...</span>
+        </div>
+      </div>
+    </section>
+
+    <main id="missionContent" class="hidden space-y-6">
+
+      <section class="reveal-item bg-paperLight/95 border border-line rounded-xl p-6 sm:p-8 shadow-[0_14px_35px_rgba(111,96,64,0.09)]">
+        <div class="flex items-center justify-between border-b border-line pb-3.5 mb-5">
+          <strong class="text-sm sm:text-base text-ink flex items-center gap-2"><span class="text-gold">◈</span> تقرير المهمة</strong>
+          <span class="font-mono text-[10px] font-bold text-olive border border-olive/40 bg-olive/5 px-2.5 py-1 rounded">DECRYPTED • 100%</span>
+        </div>
+        <p class="text-center text-base sm:text-lg leading-loose text-ink">
+          إخواتي وحبايبي... أنتوا طبعًا مش محتاجين عزومة ❤️<br>
+          تم رصد <b class="text-gold">3 محطات رئيسية</b>، وحضور كل أفراد الفريق إلزامي لإتمام المهمة بنجاح.
+        </p>
+        <div class="mt-5">
+          <div class="h-1.5 w-full bg-paperDark rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full w-0 bg-gold transition-all duration-1000 ease-out"></div>
+          </div>
+          <div class="text-center text-xs text-olive font-semibold mt-2">✓ تم فك تشفير جميع الإحداثيات والمواعيد بنجاح</div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-line/80">
+          <div class="text-center text-xs font-bold text-muted mb-3 tracking-wide">العد التنازلي لانطلاق العملية الكبرى (الجمعة 11 ديسمبر)</div>
+          <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto text-center" dir="ltr">
+            <div class="bg-paper border border-line rounded-lg p-2.5 sm:p-3">
+              <div id="cd-days" class="font-mono text-xl sm:text-2xl font-bold text-gold">00</div>
+              <div class="text-[11px] text-muted font-arabic mt-0.5">يوم</div>
+            </div>
+            <div class="bg-paper border border-line rounded-lg p-2.5 sm:p-3">
+              <div id="cd-hours" class="font-mono text-xl sm:text-2xl font-bold text-ink">00</div>
+              <div class="text-[11px] text-muted font-arabic mt-0.5">ساعة</div>
+            </div>
+            <div class="bg-paper border border-line rounded-lg p-2.5 sm:p-3">
+              <div id="cd-mins" class="font-mono text-xl sm:text-2xl font-bold text-ink">00</div>
+              <div class="text-[11px] text-muted font-arabic mt-0.5">دقيقة</div>
+            </div>
+            <div class="bg-paper border border-line rounded-lg p-2.5 sm:p-3">
+              <div id="cd-secs" class="font-mono text-xl sm:text-2xl font-bold text-olive">00</div>
+              <div class="text-[11px] text-muted font-arabic mt-0.5">ثانية</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reveal-item bg-paperLight/95 border border-line rounded-xl p-6 sm:p-8 shadow-[0_14px_35px_rgba(111,96,64,0.09)]" style="animation-delay: 0.15s;">
+        <div class="flex items-center justify-between border-b border-line pb-3.5 mb-6">
+          <strong class="text-sm sm:text-base text-ink flex items-center gap-2"><span class="text-gold">◈</span> جدول التحركات الميدانية</strong>
+          <span class="font-mono text-[10px] font-bold text-gold border border-gold/40 bg-gold/5 px-2.5 py-1 rounded">DECEMBER 2026</span>
+        </div>
+
+        <div class="space-y-4">
+          <article class="group border border-line hover:border-gold/70 bg-paperLight rounded-xl p-4 sm:p-5 transition-all duration-200 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+            <div class="w-full sm:w-24 shrink-0 bg-paper border border-line/70 rounded-lg py-2.5 px-3 text-center flex sm:flex-col items-center justify-between sm:justify-center">
+              <span class="text-xs font-bold text-muted sm:mb-0.5">الأربعاء</span>
+              <b class="font-mono text-2xl sm:text-3xl font-extrabold text-gold leading-none">09</b>
+              <span class="text-[11px] font-bold text-ink sm:mt-1">ديسمبر</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-ink">العملية الأولى: ليلة الحنة</h3>
+                <span class="text-[11px] bg-olive/10 text-olive px-2.5 py-0.5 rounded-full font-semibold">مساءً</span>
+              </div>
+              <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                <strong class="text-ink">الموقع:</strong> قدام البيت.<br>
+                <strong class="text-gold">التعليمات:</strong> حضوركم من البداية هو اللي بيولّع الفرحة ويكمّل الليلة.
+              </p>
+            </div>
+          </article>
+
+          <article class="group border border-line hover:border-gold/70 bg-paperLight rounded-xl p-4 sm:p-5 transition-all duration-200 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+            <div class="w-full sm:w-24 shrink-0 bg-paper border border-line/70 rounded-lg py-2.5 px-3 text-center flex sm:flex-col items-center justify-between sm:justify-center">
+              <span class="text-xs font-bold text-muted sm:mb-0.5">الخميس</span>
+              <b class="font-mono text-2xl sm:text-3xl font-extrabold text-gold leading-none">10</b>
+              <span class="text-[11px] font-bold text-ink sm:mt-1">ديسمبر</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-ink">اجتماع الفريق: الغداء</h3>
+                <span class="text-[11px] bg-gold/15 text-gold px-2.5 py-0.5 rounded-full font-semibold">تجهيز ما قبل المعركة</span>
+              </div>
+              <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                <strong class="text-ink">المهمة:</strong> الغداء سوا قبل العملية الكبرى بيوم.<br>
+                <strong class="text-gold">التعليمات:</strong> تعالى جعان وجاهز، واللمة الحلوة علينا ❤️
+              </p>
+            </div>
+          </article>
+
+          <article class="group border-2 border-gold/60 bg-gradient-to-l from-paper/60 to-paperLight rounded-xl p-4 sm:p-5 transition-all duration-200 flex flex-col sm:flex-row gap-4 items-start sm:items-center shadow-sm">
+            <div class="w-full sm:w-24 shrink-0 bg-gold text-paperLight rounded-lg py-2.5 px-3 text-center flex sm:flex-col items-center justify-between sm:justify-center shadow-sm">
+              <span class="text-xs font-bold opacity-90 sm:mb-0.5">الجمعة</span>
+              <b class="font-mono text-2xl sm:text-3xl font-extrabold leading-none">11</b>
+              <span class="text-[11px] font-bold sm:mt-1">ديسمبر</span>
+            </div>
+            <div class="flex-1 w-full">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base sm:text-lg font-extrabold text-ink">العملية الكبرى: حفل الزفاف 💍</h3>
+                <span class="text-[11px] bg-crimson/10 text-crimson px-2.5 py-0.5 rounded-full font-bold">الحدث الرئيسي</span>
+              </div>
+              <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                <strong class="text-ink">الموقع:</strong> قاعة فورسيزون — عند الكوبري الأزرق، أمام واحة علاء الدين.<br>
+                <strong class="text-crimson">التعليمات:</strong> ممنوع التغيب أو التأخير تحت أي ظرف!
+              </p>
+              <div class="mt-4 pt-3 border-t border-line/70 flex flex-wrap gap-2.5">
+                <a href="https://www.google.com/maps/search/?api=1&query=قاعة+فورسيزون+الكوبري+الأزرق+امام+واحة+علاء+الدين" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold bg-ink hover:bg-gold text-paperLight px-3.5 py-2 rounded-lg transition">
+                  <span>📍</span><span>فتح الموقع على الخريطة</span>
+                </a>
+                <button type="button" id="calendarBtn" class="inline-flex items-center gap-1.5 text-xs font-bold bg-paper hover:bg-paperDark text-ink border border-line px-3.5 py-2 rounded-lg transition cursor-pointer">
+                  <span>📅</span><span>حفظ الموعد بالتقويم</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="reveal-item bg-paperDark/80 border border-gold/40 rounded-xl p-6 sm:p-8 text-center relative overflow-hidden" style="animation-delay: 0.3s;">
+        <div class="text-2xl sm:text-3xl font-extrabold text-gold mb-3">💍 تمت الموافقة على المهمة</div>
+        <p class="text-sm sm:text-base leading-loose text-ink max-w-xl mx-auto">
+          تم إغلاق ملف العزوبية بنجاح وتشميعه بالشمع الأحمر...<br>
+          وبدأت أجمل مهمة في العمر يا <b class="text-gold">عبد الحميد</b>!<br>
+          <span class="block mt-2 font-bold text-ink">ألف مبروك يا صاحبي، ربنا يباركلكم ويجمع بينكم في خير، ويجعل أيامكم كلها مودة وفرحة وسعادة ❤️</span>
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button id="copyBtn" type="button" class="inline-flex items-center gap-2 bg-ink hover:bg-gold text-paperLight text-xs sm:text-sm font-bold px-5 py-3 rounded-lg transition cursor-pointer">
+            <span>📋</span><span>نسخ تفاصيل المواعيد</span>
+          </button>
+          <button id="replayBtn" type="button" class="inline-flex items-center gap-2 bg-paperLight hover:bg-paper text-ink border border-line text-xs sm:text-sm font-bold px-5 py-3 rounded-lg transition cursor-pointer">
+            <span>↻</span><span>إعادة قفل الملف</span>
+          </button>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-line/80 max-w-md mx-auto">
+          <div class="text-xs font-bold text-muted mb-2.5">📤 إرسال الدعوة لصديق باسمه (توليد رابط مخصص)</div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="customGuestInput" placeholder="اكتب اسم صاحبك هنا (مثلاً: أحمد)..." class="flex-1 bg-paperLight border border-line rounded-lg px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-gold">
+            <button type="button" id="shareWhatsappBtn" class="bg-olive hover:bg-olive/90 text-paperLight text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg transition cursor-pointer shrink-0 flex items-center justify-center gap-1.5">
+              <span>إرسال واتساب</span><span>📲</span>
+            </button>
+          </div>
+          <button type="button" id="copyCustomLinkBtn" class="mt-2 text-[11px] text-gold hover:underline font-semibold cursor-pointer">أو اضغط هنا لنسخ الرابط فقط</button>
+
+          <div class="mt-5 pt-4 border-t border-line/60">
+            <button type="button" id="downloadHtmlBtn" class="w-full inline-flex items-center justify-center gap-2 bg-paperLight hover:bg-paper text-ink border border-gold/50 text-xs font-bold px-4 py-2.5 rounded-lg transition cursor-pointer shadow-sm">
+              <span>⬇️</span><span>تحميل ملف الدعوة (index.html) لرفعه أونلاين</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="text-center text-muted text-[11px] leading-relaxed pt-8 pb-4 border-t border-line/60 mt-10">
+      <div class="font-mono tracking-widest text-ink/70 font-semibold">CONFIDENTIAL • FRIENDSHIP DIVISION</div>
+      <p class="mt-1">هذه المهمة لا تكتمل إلا بوجودكم ومشاركتكم الفرحة.</p>
+    </footer>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const btnText = document.getElementById('btnText');
+    const btnArrow = document.getElementById('btnArrow');
+    const statusText = document.getElementById('statusText');
+    const scanLine = document.getElementById('scanLine');
+    const gateSection = document.getElementById('gateSection');
+    const missionContent = document.getElementById('missionContent');
+    const progressBar = document.getElementById('progressBar');
+    const replayBtn = document.getElementById('replayBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const calendarBtn = document.getElementById('calendarBtn');
+    const soundToggle = document.getElementById('soundToggle');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundLabel = document.getElementById('soundLabel');
+    const guestGreeting = document.getElementById('guestGreeting');
+    const customGuestInput = document.getElementById('customGuestInput');
+    const shareWhatsappBtn = document.getElementById('shareWhatsappBtn');
+    const copyCustomLinkBtn = document.getElementById('copyCustomLinkBtn');
+    const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+
+    let isSoundEnabled = true;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestName = urlParams.get('guest');
+    if (guestName && guestName.trim() !== '') {
+      guestGreeting.textContent = `أهلاً بك أيها العميل: ${guestName.trim()} ✦`;
+      guestGreeting.classList.remove('hidden');
+    }
+
+    function buildShareUrl(name) {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      if (!name) return baseUrl;
+      return `${baseUrl}?guest=${encodeURIComponent(name)}`;
+    }
+
+    shareWhatsappBtn.addEventListener('click', () => {
+      const name = customGuestInput.value.trim();
+      const shareUrl = buildShareUrl(name);
+      const msg = name
+        ? `ملف سري للغاية موجه إلى (${name}) 🕵️‍♂️💍\nمهمة زفاف العريس عبد الحميد:\n${shareUrl}`
+        : `ملف سري للغاية 🕵️‍♂️💍\nمهمة زفاف العريس عبد الحميد:\n${shareUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    downloadHtmlBtn.addEventListener('click', () => {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل ملف index.html على جهازك بنجاح! ⬇️');
+    });
+
+    function copyText(text, okMsg, failMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg);
+      } catch (err) {
+        showToast(failMsg);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    copyCustomLinkBtn.addEventListener('click', () => {
+      const name = customGuestInput.value.trim();
+      copyText(
+        buildShareUrl(name),
+        name ? `تم نسخ الرابط المخصص باسم "${name}"!` : 'تم نسخ رابط الدعوة العام!',
+        'تعذر نسخ الرابط'
+      );
+    });
+
+    soundToggle.addEventListener('click', () => {
+      isSoundEnabled = !isSoundEnabled;
+      soundIcon.textContent = isSoundEnabled ? '🔊' : '🔇';
+      soundLabel.textContent = isSoundEnabled ? 'الصوت مفعل' : 'صامت';
+    });
+
+    async function playSoundEffect(type) {
+      if (!isSoundEnabled || typeof Tone === 'undefined') return;
+      try {
+        await Tone.start();
+        const synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.02, decay: 0.2, sustain: 0.1, release: 0.8 }
+        }).toDestination();
+        synth.volume.value = -10;
+        const now = Tone.now();
+        if (type === 'scan') {
+          synth.triggerAttackRelease('C5', '16n', now);
+          synth.triggerAttackRelease('E5', '16n', now + 0.12);
+          synth.triggerAttackRelease('G5', '16n', now + 0.24);
+        } else if (type === 'unlock') {
+          synth.triggerAttackRelease(['C4', 'E4', 'G4', 'B4'], '4n', now);
+          synth.triggerAttackRelease(['D4', 'F#4', 'A4', 'C5'], '2n', now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 3000);
+    }
+
+    openBtn.addEventListener('click', () => {
+      openBtn.disabled = true;
+      btnText.textContent = 'جاري مطابقة البصمة وفك التشفير...';
+      btnArrow.textContent = '⏳';
+      scanLine.classList.remove('hidden');
+      statusText.innerHTML = '<span class="inline-block w-2 h-2 rounded-full bg-gold animate-ping"></span><span class="text-gold font-bold">جاري التحقق من تصريح الدائرة المقربة...</span>';
+      playSoundEffect('scan');
+
+      setTimeout(() => {
+        playSoundEffect('unlock');
+        scanLine.classList.add('hidden');
+        gateSection.classList.add('hidden');
+        missionContent.classList.remove('hidden');
+        requestAnimationFrame(() => { progressBar.style.width = '100%'; });
+        missionContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        launchCelebration();
+      }, 1100);
+    });
+
+    replayBtn.addEventListener('click', () => {
+      missionContent.classList.add('hidden');
+      gateSection.classList.remove('hidden');
+      openBtn.disabled = false;
+      btnText.textContent = 'تأكيد الهوية وفتح الملف السري';
+      btnArrow.textContent = '←';
+      progressBar.style.width = '0%';
+      statusText.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-olive"></span><span>في انتظار تصريح الدخول...</span>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const details = `💍 مهمة زفاف العريس عبد الحميد 💍\n` +
+        `1️⃣ ليلة الحنة: الأربعاء 9 ديسمبر 2026 (قدام البيت)\n` +
+        `2️⃣ غداء الفريق: الخميس 10 ديسمبر 2026\n` +
+        `3️⃣ حفل الزفاف: الجمعة 11 ديسمبر 2026 - قاعة فورسيزون (عند الكوبري الأزرق، أمام واحة علاء الدين)\n` +
+        `حضوركم يكمل فرحتنا ❤️`;
+      copyText(details, 'تم نسخ جدول المواعيد لمشاركته مع الشباب!', 'تعذر النسخ تلقائياً');
+    });
+
+    calendarBtn.addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Mission Abd Elhamid//Wedding Invitation//AR',
+        'BEGIN:VEVENT',
+        'UID:abd-elhamid-wedding-20261211@mission',
+        'DTSTAMP:20261129T000000Z',
+        'DTSTART:20261211T180000',
+        'DTEND:20261211T235900',
+        'SUMMARY:حفل زفاف العريس عبد الحميد 💍',
+        'LOCATION:قاعة فورسيزون - عند الكوبري الأزرق، أمام واحة علاء الدين',
+        'DESCRIPTION:العملية الكبرى: حفل زفاف أخونا عبد الحميد. ممنوع التخلف عن حضور الفرحة!',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Mission_AbdElhamid_Wedding.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('تم تنزيل ملف التذكير للتقويم 📅');
+    });
+
+    function updateCountdown() {
+      const targetDate = new Date('2026-12-11T19:00:00').getTime();
+      const diff = targetDate - new Date().getTime();
+      const set = (id, v) => { document.getElementById(id).textContent = String(v).padStart(2, '0'); };
+
+      if (diff <= 0) { set('cd-days', 0); set('cd-hours', 0); set('cd-mins', 0); set('cd-secs', 0); return; }
+
+      set('cd-days', Math.floor(diff / 86400000));
+      set('cd-hours', Math.floor((diff % 86400000) / 3600000));
+      set('cd-mins', Math.floor((diff % 3600000) / 60000));
+      set('cd-secs', Math.floor((diff % 60000) / 1000));
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function launchCelebration() {
+      const symbols = ['✦', '✧', '♥', '💍', '✨'];
+      const colors = ['#a6823e', '#5b6b51', '#8f3a32', '#c9a661'];
+      for (let i = 0; i < 36; i++) {
+        const particle = document.createElement('span');
+        particle.textContent = symbols[i % symbols.length];
+        const startLeft = Math.random() * 100;
+        const duration = 2.2 + Math.random() * 2.2;
+        const size = 14 + Math.random() * 16;
+        particle.style.cssText = `
+          position: fixed; z-index: 40; top: -30px; left: ${startLeft}vw;
+          color: ${colors[i % colors.length]}; font-size: ${size}px;
+          pointer-events: none; user-select: none;
+          transition: transform ${duration}s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity ${duration}s ease-in;
+        `;
+        document.body.appendChild(particle);
+        requestAnimationFrame(() => {
+          const drift = (Math.random() - 0.5) * 120;
+          const rotate = Math.random() * 720;
+          particle.style.transform = `translate(${drift}px, 108vh) rotate(${rotate}deg)`;
+          particle.style.opacity = '0';
+        });
+        setTimeout(() => particle.remove(), duration * 1000 + 200);
+      }
+    }
+  </script>
+</body>
+</html>
